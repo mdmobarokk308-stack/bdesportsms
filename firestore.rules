@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: Catch-all default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened Helper Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Validation Blueprint for User Document
+    // Enforces zero-trust: clients can NEVER write wallet balance, ledger, role, or referral status
+    function isValidUser(data, userId) {
+      return data.uid == userId
+        && data.uid == request.auth.uid
+        && (data.email is string && data.email.size() <= 100)
+        && (data.displayName is string && data.displayName.size() <= 100)
+        && (data.photoURL is string && data.photoURL.size() <= 500)
+        && (!('balance' in data.keys()))
+        && (!('role' in data.keys()))
+        && (!('isAdmin' in data.keys()))
+        && (!('walletLedger' in data.keys()))
+        && (!('transactions' in data.keys()))
+        && (!('referralRewardPaid' in data.keys()))
+        && (!('referralFirstDepositProcessed' in data.keys()))
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'photoURL', 'lastLogin', 'createdAt', 'freeFireUid', 'freeFireIgn']);
+    }
+
+    // Users Collection - Private per-user profile document
+    match /users/{userId} {
+      // PII Protection: Only the authenticated owner can read their own profile; listing all users is denied
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      // Creation: must be the owner, adhere to strict field validation and prevent privilege/wallet injection
+      allow create: if isValidId(userId) && isOwner(userId) && isValidUser(request.resource.data, userId);
+
+      // Update: must be owner, uid immutable, wallet/roles unmodifiable
+      allow update: if isValidId(userId) && isOwner(userId)
+        && isValidUser(request.resource.data, userId)
+        && request.resource.data.uid == resource.data.uid;
+
+      // Delete: clients cannot delete accounts directly
+      allow delete: if false;
+    }
+  }
+}

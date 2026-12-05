@@ -1,0 +1,62 @@
+BD ESPORTS MS — SPLIT SOURCE-ONLY BACKUP MANIFEST
+===================================================
+Creation Timestamp (UTC): 2026-12-05T00:59:57Z
+Full Archive Filename: bdesportsms-source-backup-20261205.tar.gz
+Full Archive Size (bytes): 51288701
+Full Archive SHA-256: ee5f1bc480c6ed2b4f9a0b4e35f20b6bf287d304c5d84b41624732086332a348
+Staging Folder: /app/applet/OWNER_BACKUP_EXPORT_PARTS_20261205/
+Chunk Size Limit: 10 MiB (10,485,760 bytes max per part)
+Part Order: part00, part01, part02, part03, part04
+
+IMPORTANT STATUS & MISSING MODULES:
+- This is a fresh source-only snapshot of /app/applet created at 2026-12-05T00:59:57Z.
+- It is NOT claimed to match the earlier disappeared 51,288,282-byte archive.
+- The following 4 src/data files are MISSING and were NOT reconstructed:
+  * src/data/categoryImages.ts
+  * src/data/mockData.ts
+  * src/data/topupData.ts
+  * src/data/tournamentRulesData.ts
+- Not claimed buildable or release-ready until those 4 modules and excluded configs are restored.
+
+INCLUDED (261 workspace files + README_BACKUP_STATUS.txt = 262 tar entries):
+- src/ (except missing src/data/), server.ts, admin/index.html, tests/, scripts/cleanup-media.js
+- .env.example (placeholders only), package.json, package-lock.json, bun.lock, tsconfig.json,
+  vite.config.ts, workbox-config.cjs, capacitor.config.json, twa-manifest.json, metadata.json,
+  index.html, render.yaml, vercel.json, firestore.rules, firebase-blueprint.json,
+  .gitignore, .dockerignore, .gcloudignore, README.md, AGENTS.md, GEMINI.md
+- Safe public/ static assets & src/assets/images/
+
+EXCLUDED FOR SECURITY & SIZE SAFETY:
+- data/ (runtime DBs/backups)
+- .env* secrets, debug.keystore, *.pem, *.key, *.p12, *.jks, *.keystore
+- google-services.json, public/google-services.json, firebase-applet-config.json
+- node_modules/, dist/, coverage/, .aistudio/, assets/.aistudio/
+- OWNER_BACKUP_EXPORT/ (old checksum file), public/assets/aistudio/ (temporary screenshots)
+
+PART SIZES & SHA-256 CHECKSUMS:
+bdesportsms-source-backup-20261205.tar.gz.part00   10485760 bytes  95493d95b44680ac3e1fd7a8af2fecf6c992d3ba7e01d16d4463d0227ebeee6f
+bdesportsms-source-backup-20261205.tar.gz.part01   10485760 bytes  19100dddd983518627e5900b1bb7c30d9e5009b22d5729429ad5ee3f13f09bdf
+bdesportsms-source-backup-20261205.tar.gz.part02   10485760 bytes  c48399cf20fc8fcf62dfcc948d2184b9d30d985615eecb3a5519a2405088c7a2
+bdesportsms-source-backup-20261205.tar.gz.part03   10485760 bytes  5f5f43d6cd603b73f32f7de3dd7d3425e1e1a7dc126348d1212f207fb2779e32
+bdesportsms-source-backup-20261205.tar.gz.part04    9345661 bytes  2f32f0fc9beca1484ede58a0186b8528c704cf025ffb09d58578e6384a3b27fb
+
+REASSEMBLY INSTRUCTIONS:
+1. Linux / macOS / Android Termux:
+   - Put all part00..part04 files (and SHA256SUMS.txt) in one folder.
+   - Verify parts: sha256sum -c SHA256SUMS.txt
+   - Concatenate in exact order:
+     cat bdesportsms-source-backup-20261205.tar.gz.part00 \
+         bdesportsms-source-backup-20261205.tar.gz.part01 \
+         bdesportsms-source-backup-20261205.tar.gz.part02 \
+         bdesportsms-source-backup-20261205.tar.gz.part03 \
+         bdesportsms-source-backup-20261205.tar.gz.part04 \
+         > bdesportsms-source-backup-20261205.tar.gz
+   - Verify full archive SHA-256:
+     sha256sum bdesportsms-source-backup-20261205.tar.gz
+     (Must equal: ee5f1bc480c6ed2b4f9a0b4e35f20b6bf287d304c5d84b41624732086332a348)
+   - Test & extract:
+     gzip -t bdesportsms-source-backup-20261205.tar.gz && tar -xzf bdesportsms-source-backup-20261205.tar.gz
+
+2. Windows Command Prompt (CMD):
+   copy /b bdesportsms-source-backup-20261205.tar.gz.part00+bdesportsms-source-backup-20261205.tar.gz.part01+bdesportsms-source-backup-20261205.tar.gz.part02+bdesportsms-source-backup-20261205.tar.gz.part03+bdesportsms-source-backup-20261205.tar.gz.part04 bdesportsms-source-backup-20261205.tar.gz
+   certutil -hashfile bdesportsms-source-backup-20261205.tar.gz SHA256

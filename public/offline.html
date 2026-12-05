@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BD ESPORTS MS - Offline</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #090d16;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 32px 24px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 12px;
+      color: #f59e0b;
+    }
+    p {
+      font-size: 14px;
+      color: #9ca3af;
+      margin: 0 0 24px;
+      line-height: 1.5;
+    }
+    button {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #000;
+      font-weight: bold;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">📶</div>
+    <h1>আপনি বর্তমানে অফলাইনে আছেন</h1>
+    <p>ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন। সংযোগ ফিরে আসলে স্বয়ংক্রিয়ভাবে টুর্নামেন্ট ডাটা লোড হবে।</p>
+    <button onclick="window.location.reload()">পুনরায় চেষ্টা করুন (Retry)</button>
+  </div>
+</body>
+</html>

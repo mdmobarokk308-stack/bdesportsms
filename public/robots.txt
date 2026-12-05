@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bd-esports-ms-free-fire-tournament.ai.studio/sitemap.xml

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bd-esports-ms
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node dist/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOW_STANDALONE_PRODUCTION
+        value: "true"
+    healthCheckPath: /

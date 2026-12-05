@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BD Admin Panel - Offline</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #060913;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #0f172a;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 20px;
+      padding: 28px 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6);
+    }
+    img {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      border: 2px solid #f59e0b;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0 0 10px;
+      color: #fbbf24;
+      letter-spacing: 0.4px;
+    }
+    p {
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 0 0 22px;
+      line-height: 1.55;
+    }
+    button {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      font-weight: 800;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="/admin-icon-192.png" alt="BD Admin" />
+    <h1>BD Admin অ্যাপ অফলাইনে আছে</h1>
+    <p>নিরাপত্তার জন্য অ্যাডমিন ডাটা অফলাইনে সংরক্ষণ করা হয় না। ইন্টারনেট সংযোগ চালু করে পুনরায় চেষ্টা করুন।</p>
+    <button type="button" onclick="window.location.href='/admin'">পুনরায় চেষ্টা করুন (Reload Admin)</button>
+  </div>
+</body>
+</html>

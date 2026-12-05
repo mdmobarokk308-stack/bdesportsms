@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://bd-esports-ms-free-fire-tournament.ai.studio/api/:path*"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "appId": "com.bdesportsms.bdesportsms",
+  "appName": "BD ESPORTS MS",
+  "webDir": "dist",
+  "server": {
+    "hostname": "bd-esports-ms-free-fire-tournament.ai.studio",
+    "androidScheme": "https",
+    "allowNavigation": [
+      "bd-esports-ms-free-fire-tournament.ai.studio"
+    ]
+  }
+}

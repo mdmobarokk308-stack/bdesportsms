@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "User profile and authentication record (wallet balance is strictly backend-authoritative)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "User email address" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "photoURL": { "type": "string", "description": "User avatar photo URL" },
+        "freeFireUid": { "type": "string", "description": "Linked Free Fire UID" },
+        "freeFireIgn": { "type": "string", "description": "Linked Free Fire in-game name" },
+        "createdAt": { "type": "number", "description": "Account creation timestamp" },
+        "lastLogin": { "type": "number", "description": "Last login timestamp" }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/user" },
+      "description": "Stores user profiles keyed by their Firebase Auth UID."
+    }
+  }
+}

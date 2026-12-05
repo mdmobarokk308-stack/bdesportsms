@@ -1,0 +1,70 @@
+{
+  "id": "com.bdesportsms.admin",
+  "name": "BD Admin Panel",
+  "short_name": "BD Admin",
+  "description": "Exclusive Admin Control App for BD ESPORTS MS",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#f59e0b",
+  "icons": [
+    {
+      "src": "/admin-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/admin-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/admin-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Panel (T) Matches",
+      "short_name": "Matches",
+      "url": "/admin?adminTab=matches",
+      "icons": [
+        {
+          "src": "/admin-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Panel (D) Top-Up",
+      "short_name": "Top-Up",
+      "url": "/admin?adminTab=topup_orders",
+      "icons": [
+        {
+          "src": "/admin-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Deposits & Withdraw",
+      "short_name": "Deposits",
+      "url": "/admin?adminTab=deposits",
+      "icons": [
+        {
+          "src": "/admin-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

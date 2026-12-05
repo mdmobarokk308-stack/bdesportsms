@@ -1,0 +1,55 @@
+{
+  "packageId": "com.bdesportsms.bdesportsms",
+  "host": "bd-esports-ms-free-fire-tournament.ai.studio",
+  "name": "BD ESPORTS MS",
+  "launcherName": "BD Esports",
+  "display": "standalone",
+  "themeColor": "#f59e0b",
+  "navigationColor": "#020617",
+  "navigationColorDark": "#020617",
+  "navigationDividerColor": "#020617",
+  "navigationDividerColorDark": "#020617",
+  "backgroundColor": "#020617",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://bd-esports-ms-free-fire-tournament.ai.studio/pwa-512x512.png",
+  "maskableIconUrl": "https://bd-esports-ms-free-fire-tournament.ai.studio/pwa-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android-release.keystore",
+    "alias": "bdesports-release"
+  },
+  "appVersionName": "2.0.0",
+  "appVersionCode": 2,
+  "shortcuts": [
+    {
+      "name": "Join Tournament",
+      "shortName": "Play",
+      "url": "/?tab=play"
+    },
+    {
+      "name": "Diamond Top-Up",
+      "shortName": "Shop",
+      "url": "/?tab=shop"
+    },
+    {
+      "name": "Wallet & Deposit",
+      "shortName": "Wallet",
+      "url": "/?tab=wallet"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://bd-esports-ms-free-fire-tournament.ai.studio/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://bd-esports-ms-free-fire-tournament.ai.studio/",
+  "minSdkVersion": 24,
+  "orientation": "portrait",
+  "fingerprints": []
+}

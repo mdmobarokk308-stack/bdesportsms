@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bdesportsms.bdesportsms",
+      "sha256_cert_fingerprints": [
+        "A5:79:0D:2E:1C:FB:AD:1D:B1:BF:D7:69:BD:00:75:2B:C7:26:68:92:55:5D:67:5B:85:26:E7:D5:10:74:05:7E"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bdesportsms.admin",
+      "sha256_cert_fingerprints": [
+        "A5:79:0D:2E:1C:FB:AD:1D:B1:BF:D7:69:BD:00:75:2B:C7:26:68:92:55:5D:67:5B:85:26:E7:D5:10:74:05:7E"
+      ]
+    }
+  }
+]

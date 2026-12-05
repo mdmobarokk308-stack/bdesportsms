@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="bn" prefix="og: http://ogp.me/ns#" style="background-color:#090d16;color:#f8fafc;">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <script>
+      // Android WebView / WebIntoApp Safe DOM Storage Polyfill & Route Bootstrap
+      (function() {
+        function createMemoryStorage() {
+          var store = {};
+          return {
+            getItem: function(k) { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
+            setItem: function(k, v) { store[k] = String(v); },
+            removeItem: function(k) { delete store[k]; },
+            clear: function() { store = {}; },
+            key: function(i) { return Object.keys(store)[i] || null; },
+            get length() { return Object.keys(store).length; }
+          };
+        }
+        try {
+          var testKey = '__bd_wv_test__';
+          if (!window.localStorage) throw new Error('No localStorage');
+          window.localStorage.setItem(testKey, '1');
+          window.localStorage.removeItem(testKey);
+        } catch (e) {
+          try {
+            Object.defineProperty(window, 'localStorage', { value: createMemoryStorage(), configurable: true });
+          } catch (err) {}
+        }
+        try {
+          var sTestKey = '__bd_wv_stest__';
+          if (!window.sessionStorage) throw new Error('No sessionStorage');
+          window.sessionStorage.setItem(sTestKey, '1');
+          window.sessionStorage.removeItem(sTestKey);
+        } catch (e) {
+          try {
+            Object.defineProperty(window, 'sessionStorage', { value: createMemoryStorage(), configurable: true });
+          } catch (err) {}
+        }
+        try {
+          var TARGET_SW_VER = '2.4.8';
+          var currentVer = window.localStorage.getItem('__bd_sw_cache_ver__');
+          if (currentVer !== TARGET_SW_VER) {
+            window.localStorage.setItem('__bd_sw_cache_ver__', TARGET_SW_VER);
+            if ('caches' in window && window.caches) {
+              window.caches.keys().then(function(names) {
+                return Promise.all(
+                  names
+                    .filter(function(n) { return n !== 'bd-esports-ms-cache-v' + TARGET_SW_VER && n.indexOf('bd-admin-pwa-') !== 0; })
+                    .map(function(n) { return window.caches.delete(n); })
+                );
+              }).catch(function() {});
+            }
+            if ('serviceWorker' in navigator && navigator.serviceWorker) {
+              navigator.serviceWorker.getRegistrations().then(function(regs) {
+                return Promise.all(regs.map(function(r) { return r.update(); }));
+              }).catch(function() {});
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>BD ESPORTS MS - Free Fire Tournament & 100% Instant Diamond Top-Up</title>
+    <meta name="title" content="BD ESPORTS MS - Free Fire Tournament & Instant Diamond Top-Up Bangladesh" />
+    <meta name="description" content="বাংলাদেশ সেরা ফ্রি ফায়ার টুর্নামেন্ট ও ইনস্ট্যান্ট ডায়মন্ড টপ-আপ প্ল্যাটফর্ম। বিকাশ ও নগদে অটো পেমেন্ট, আনলিমিটেড ম্যাচ এবং প্রতিদিন নগদ টাকা জিতে নিন।" />
+    <meta name="keywords" content="BD ESPORTS MS, BD Esports, Free Fire Tournament Bangladesh, Free Fire Custom Room App, Diamond Top Up BD, bKash Top Up, Nagad Top Up, Free Fire Earn Money, ফ্রি ফায়ার টুর্নামেন্ট, ডায়মন্ড টপ আপ বিকাশ নগদ" />
+    <meta name="author" content="BD ESPORTS MS Official" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="geo.region" content="BD" />
+    <meta name="geo.placename" content="Dhaka, Bangladesh" />
+    
+    <!-- Google Search Verification -->
+    <meta name="google-site-verification" content="NF0oFkTFfT2KHdLplueGlc8k3Lhpx-1cUIMkKY-cUEk" />
+    <meta name="google-site-verification" content="gVl_o6W5VowCPZU8szdQYo2XdqxBMj11XGfU8f_PaBE" />
+    
+    <!-- Open Graph / Facebook / WhatsApp / Telegram Preview Meta Tags -->
+    <link rel="canonical" href="https://bd-esports-ms-free-fire-tournament.ai.studio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bd-esports-ms-free-fire-tournament.ai.studio/" />
+    <meta property="og:title" content="🔥 BD ESPORTS MS - খেলুন ফ্রি ফায়ার টুর্নামেন্ট ও জিতুন প্রাইজমানি!" />
+    <meta property="og:description" content="বাংলাদেশ সেরা ফ্রি ফায়ার টুর্নামেন্ট ও ইনস্ট্যান্ট ডায়মন্ড টপ-আপ অ্যাপ। বিকাশ/নগদে ১০০% বিশ্বস্ত ও দ্রুততম পেমেন্ট!" />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:site_name" content="BD ESPORTS MS" />
+    <meta property="og:locale" content="bn_BD" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BD ESPORTS MS - Free Fire Tournament & Instant Diamond Top-Up" />
+    <meta name="twitter:description" content="Play daily Free Fire matches, earn real cash, and get instant diamond top-up via bKash & Nagad." />
+    <meta name="twitter:image" content="/pwa-512x512.png" />
+
+    <!-- Mobile & PWA Optimization -->
+    <meta name="theme-color" content="#090d16" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="BD ESPORTS MS" />
+    <meta name="application-name" content="BD ESPORTS MS" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="serviceworker" href="/sw.js" />
+    <link rel="icon" type="image/png" href="/bdesports_icon_clean.png" />
+    <link rel="apple-touch-icon" href="/bdesports_icon_clean.png" />
+    <script>
+      (function() {
+        var path = window.location.pathname || '';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+        if (path.startsWith('/admin') || (!search.includes('view=user') && !hash.includes('view=user') && (hash.includes('admin') || search.includes('panel=admin') || search.includes('admin=true')))) {
+          document.title = "BD Admin Panel - Controller";
+          var manifestEl = document.querySelector('link[rel="manifest"]');
+          if (manifestEl) manifestEl.href = "/admin.webmanifest";
+          var swEl = document.querySelector('link[rel="serviceworker"]');
+          if (swEl) swEl.href = "/admin-sw.js";
+          var iconEl = document.querySelector('link[rel="icon"]');
+          if (iconEl) iconEl.href = "/admin-icon-192.png";
+          var appleIconEl = document.querySelector('link[rel="apple-touch-icon"]');
+          if (appleIconEl) appleIconEl.href = "/admin-icon-192.png";
+          var appTitleMeta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+          if (appTitleMeta) appTitleMeta.content = "BD Admin";
+          var appNameMeta = document.querySelector('meta[name="application-name"]');
+          if (appNameMeta) appNameMeta.content = "BD Admin Panel";
+        }
+      })();
+    </script>
+
+    <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "BD ESPORTS MS",
+          "applicationCategory": "GameApplication",
+          "operatingSystem": "Android, iOS, Web",
+          "description": "Bangladesh's Premier Free Fire Esports Tournament and Top-Up Application",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "BDT"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "ratingCount": "1250"
+          }
+        },
+        {
+          "@type": "Organization",
+          "name": "BD ESPORTS MS",
+          "url": "https://bd-esports-ms-free-fire-tournament.ai.studio",
+          "logo": "/pwa-512x512.png"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fondamento:ital@0;1&family=Cinzel+Decorative:wght@700&family=Alex+Brush&family=Sofia&family=Berkshire+Swash&family=Courgette&family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700;800&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Identity Services (Sign in with Google) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body class="bg-[#090d16] text-gray-100 antialiased select-none font-['Rajdhani',sans-serif]" style="background-color:#090d16;color:#f8fafc;margin:0;min-height:300vh;overflow-y:auto;overflow-x:hidden;">
+    <div id="webview-scroll-anchor" aria-hidden="true" style="position:absolute;top:0;left:0;width:1px;height:300vh;pointer-events:none;z-index:-1;"></div>
+    <div id="root" style="position:fixed;inset:0;width:100%;height:100dvh;max-height:100dvh;overflow:hidden;background-color:#090d16;">
+      <div id="initial-splash-loader" style="position:fixed;inset:0;background-color:#060913;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;font-family:'Rajdhani',sans-serif;color:#ffffff;text-align:center;padding:24px;transition:opacity 0.3s ease;">
+        <div style="position:relative;width:96px;height:96px;margin-bottom:20px;animation:bdPulseGlow 1.6s ease-in-out infinite;">
+          <img id="splash-logo-img" src="/bdesports_logo.png" alt="BD ESPORTS MS" style="width:100%;height:100%;object-fit:cover;border-radius:22px;border:2px solid #fbbf24;box-shadow:0 0 32px rgba(245,158,11,0.55);" />
+        </div>
+        <h2 id="splash-title-text" style="font-size:22px;font-weight:900;letter-spacing:1.5px;margin:0 0 6px 0;color:#fbbf24;text-shadow:0 2px 12px rgba(245,158,11,0.4);">BD ESPORTS MS</h2>
+        <p id="splash-subtitle-text" style="font-size:12px;color:#cbd5e1;margin:0 0 22px 0;">ফ্রি ফায়ার টুর্নামেন্ট ও ডায়মন্ড স্টোর</p>
+        <div style="width:200px;height:6px;background:rgba(30,41,59,0.9);border-radius:999px;overflow:hidden;border:1px solid rgba(251,191,36,0.3);">
+          <div style="width:65%;height:100%;background:linear-gradient(90deg,#22d3ee,#fbbf24,#f43f5e);border-radius:999px;animation:bdLoadBar 1.2s ease-in-out infinite alternate;"></div>
+        </div>
+        <style>
+          @keyframes bdPulseGlow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+          @keyframes bdLoadBar { 0% { width: 25%; } 100% { width: 95%; } }
+        </style>
+        <script>
+          (function() {
+            var search = window.location.search || '';
+            var hash = window.location.hash || '';
+            var isAdminRoute = window.location.pathname.startsWith('/admin') || (!search.includes('view=user') && !hash.includes('view=user') && (hash.includes('admin') || search.includes('panel=admin') || search.includes('mode=admin')));
+            if (isAdminRoute) {
+              var imgEl = document.getElementById('splash-logo-img');
+              var titleEl = document.getElementById('splash-title-text');
+              var subEl = document.getElementById('splash-subtitle-text');
+              if (imgEl) imgEl.src = '/admin-icon-192.png';
+              if (titleEl) titleEl.textContent = 'BD ADMIN PANEL';
+              if (subEl) subEl.textContent = 'অ্যাডমিন কন্ট্রোল প্যানেল ও টুর্নামেন্ট ম্যানেজার';
+            }
+          })();
+        </script>
+      </div>
+    </div>
+    <script>
+      // Prevent Android WebIntoApp SwipeRefreshLayout from intercepting downward scroll gestures
+      // by keeping root WebView scrollY > 0 while #root is fixed to the viewport.
+      (function() {
+        function lockWebViewScrollOffset() {
+          try {
+            if (window.scrollY < 120 || window.scrollY > 300) {
+              window.scrollTo(0, 200);
+            }
+          } catch (e) {}
+        }
+        lockWebViewScrollOffset();
+        window.addEventListener('load', lockWebViewScrollOffset, { passive: true });
+        window.addEventListener('scroll', lockWebViewScrollOffset, { passive: true });
+        window.addEventListener('touchstart', lockWebViewScrollOffset, { passive: true });
+        window.addEventListener('touchend', lockWebViewScrollOffset, { passive: true });
+        window.addEventListener('resize', lockWebViewScrollOffset, { passive: true });
+
+        var touchStartY = 0;
+        var touchStartX = 0;
+        document.addEventListener('touchstart', function(e) {
+          lockWebViewScrollOffset();
+          if (e.touches && e.touches.length === 1) {
+            touchStartY = e.touches[0].clientY;
+            touchStartX = e.touches[0].clientX;
+          }
+        }, { passive: true });
+
+        document.addEventListener('touchmove', function(e) {
+          if (!e.touches || e.touches.length !== 1) return;
+          var dy = e.touches[0].clientY - touchStartY;
+          var dx = e.touches[0].clientX - touchStartX;
+          // Only inspect vertical downward drags (pulling down from top)
+          if (dy <= 0 || Math.abs(dx) > Math.abs(dy)) return;
+
+          var el = e.target;
+          var canScrollUp = false;
+          while (el && el !== document.body && el !== document.documentElement) {
+            if (el.scrollHeight > el.clientHeight + 1 && el.scrollTop > 0) {
+              canScrollUp = true;
+              break;
+            }
+            el = el.parentElement;
+          }
+          // If already at the very top of all inner scroll containers, block native pull-to-refresh
+          if (!canScrollUp && e.cancelable) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Android WebView / WebIntoApp Self-Healing Bundle & Splash Guard
+      (function() {
+        function hideSplashLoader() {
+          var loader = document.getElementById('initial-splash-loader');
+          if (loader && loader.parentNode) {
+            try { loader.parentNode.removeChild(loader); } catch (e) {}
+          }
+        }
+
+        function recoverFromStaleWebViewCache() {
+          try {
+            var alreadyRecovered = window.sessionStorage && window.sessionStorage.getItem('__bd_wv_recovered__');
+            if (alreadyRecovered) {
+              hideSplashLoader();
+              return;
+            }
+            if (window.sessionStorage) {
+              window.sessionStorage.setItem('__bd_wv_recovered__', '1');
+            }
+            var tasks = [];
+            if ('caches' in window && window.caches) {
+              tasks.push(
+                window.caches.keys().then(function(names) {
+                  return Promise.all(
+                    names
+                      .filter(function(n) { return n.indexOf('bd-admin-pwa-') !== 0; })
+                      .map(function(n) { return window.caches.delete(n); })
+                  );
+                }).catch(function() {})
+              );
+            }
+            if ('serviceWorker' in navigator && navigator.serviceWorker) {
+              tasks.push(
+                navigator.serviceWorker.getRegistrations().then(function(regs) {
+                  return Promise.all(regs.map(function(r) { return r.update().catch(function() {}); }));
+                }).catch(function() {})
+              );
+            }
+            Promise.all(tasks).then(function() {
+              var cleanPath = window.location.pathname || '/';
+              var sep = window.location.search ? '&' : '?';
+              window.location.replace(cleanPath + window.location.search + sep + '_wv=' + Date.now() + window.location.hash);
+            });
+          } catch (e) {
+            hideSplashLoader();
+          }
+        }
+
+        // Listen for module script load error (e.g., stale cached index.html in WebIntoApp WebView)
+        window.addEventListener('error', function(evt) {
+          var target = evt && evt.target;
+          if (target && target.tagName === 'SCRIPT' && target.src && target.src.indexOf('/assets/') !== -1) {
+            recoverFromStaleWebViewCache();
+          }
+        }, true);
+
+        function showRetryPrompt() {
+          var loader = document.getElementById('initial-splash-loader');
+          if (!loader || document.getElementById('bd-splash-retry-btn')) return;
+          var btn = document.createElement('button');
+          btn.id = 'bd-splash-retry-btn';
+          btn.type = 'button';
+          btn.textContent = 'পুনরায় লোড করুন (Reload)';
+          btn.style.cssText = 'margin-top:20px;padding:10px 20px;background:#fbbf24;color:#0f172a;font-weight:700;font-size:13px;border:none;border-radius:12px;cursor:pointer;';
+          btn.onclick = function() { window.location.reload(); };
+          loader.appendChild(btn);
+        }
+
+        // Check mount status quickly and dismiss splash loader immediately once React mounts
+        var checkCount = 0;
+        var checkInterval = setInterval(function() {
+          checkCount++;
+          if (window.__BD_APP_MOUNTED__) {
+            clearInterval(checkInterval);
+            hideSplashLoader();
+          } else if (checkCount >= 160) {
+            clearInterval(checkInterval);
+            showRetryPrompt();
+          }
+        }, 60);
+      })();
+    </script>
+  </body>
+</html>
+

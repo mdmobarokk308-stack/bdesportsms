@@ -1,0 +1,128 @@
+{
+  "id": "com.bdesportsms.bdesportsms",
+  "name": "BD ESPORTS MS",
+  "short_name": "BD ESPORTS MS",
+  "description": "BD ESPORTS MS - Free Fire Esports Tournament & Diamond Top-Up Platform",
+  "lang": "bn",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "window-controls-overlay"],
+  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "iarc_rating_id": "e58c0179-8800-41ab-8eb1-f513d4b68e98",
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "prefer_related_applications": false,
+  "gcm_sender_id": "103953800507",
+  "icons": [
+    {
+      "src": "/bdesports_icon_clean.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/bdesports_icon_clean.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/bdesports_icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/bdesports_icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/badge.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "monochrome"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/screenshot_mobile.jpg",
+      "sizes": "720x1280",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "BD ESPORTS MS - Free Fire Tournament Mobile Arena"
+    },
+    {
+      "src": "/images/screenshot_desktop.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Instant Diamond Top-Up & Daily Cash Prize Dashboard"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play Matches",
+      "short_name": "Matches",
+      "description": "Daily Free Fire tournaments & prize pool",
+      "url": "/?tab=play",
+      "icons": [
+        {
+          "src": "/bdesports_icon_clean.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Diamond Top-Up",
+      "short_name": "Top-Up",
+      "description": "Fast & trusted Free Fire diamonds",
+      "url": "/?tab=shop",
+      "icons": [
+        {
+          "src": "/bdesports_icon_clean.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "categories": ["games", "entertainment", "sports"],
+  "share_target": {
+    "action": "/?tab=shop",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "scope_extensions": [
+    { "origin": "https://bd-esports-ms-free-fire-tournament.ai.studio" }
+  ],
+  "file_handlers": [
+    {
+      "action": "/?tab=play",
+      "accept": {
+        "text/csv": [".csv"],
+        "application/json": [".json"]
+      }
+    }
+  ],
+  "protocol_handlers": [
+    {
+      "protocol": "web+bdesports",
+      "url": "/?link=%s"
+    }
+  ],
+  "note_taking": {
+    "new_note_url": "/?tab=play"
+  }
+}
